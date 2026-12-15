@@ -27,9 +27,11 @@ const recent = (c: { year: number }) => c.year >= 2024;
           <p>{featured.venue ? `${featured.venue}, ` : ''}{featured.location}{featured.dates ? ` · ${featured.dates}` : ''}</p>
           <p>
             {featured.matchbook && <a class="btn btn-primary" href={featured.matchbook} rel="noopener" target="_blank">Championship site</a>}
-            {featured.results && <> <a class="btn btn-outline" href={featured.results} rel="noopener" target="_blank">Results</a></>}
+            {featured.results
+              ? <> <a class="btn btn-outline" href={featured.results} rel="noopener" target="_blank">Results</a></>
+              : featured.registration && <> <a class="btn btn-outline" href={featured.registration} rel="noopener" target="_blank">Register on PractiScore</a></>}
           </p>
-          <p class="champ-note">Match details, stages, and the PractiScore match page are on the championship site. Section business about the match is posted under <a href="/notices/">Notices</a>.</p>
+          <p class="champ-note">Match details and stages are on the championship site. Section business about the match is posted under <a href="/notices/">Notices</a>.</p>
         </div>
       </div>
     )}
@@ -64,7 +66,11 @@ const recent = (c: { year: number }) => c.year >= 2024;
                 <td>{c.location || (recent(c) ? <Soon /> : '—')}</td>
                 <td>{c.dates || (recent(c) ? <Soon /> : '—')}</td>
                 <td>
-                  {c.results ? <a href={c.results} rel="noopener" target="_blank">Results</a> : (recent(c) ? <Soon /> : '—')}
+                  {c.results
+                    ? <a href={c.results} rel="noopener" target="_blank">Results</a>
+                    : c.registration
+                      ? <a href={c.registration} rel="noopener" target="_blank">PractiScore</a>
+                      : (recent(c) ? <Soon /> : '—')}
                   {c.matchbook && <> &middot; <a href={c.matchbook} rel="noopener" target="_blank">Match book</a></>}
                 </td>
               </tr>
