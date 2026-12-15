@@ -43,14 +43,15 @@ export type ChampionshipYear = {
   sponsor?: string;
   venue?: string;
   logo?: string; // path under /public; shown on the featured card when set
+  logoAlt?: string;
 };
 
 // Section Championship history. Older links point at the Wayback Machine because
 // the previous section site is gone. Newer ones are PractiScore.
 export const CHAMPIONSHIP_HISTORY: ChampionshipYear[] = [
   // 2027 facts from the championship site (alstateuspsa.com), read Dec 15, 2026.
-  // TODO: logo = 2027 "Forged in Fire" match logo once the file is in public/img.
-  { year: 2027, host: 'Talladega Practical Shooters', location: 'Talladega, AL', venue: 'CMP Talladega Marksmanship Park', dates: 'Apr 29 - May 2, 2027', results: '', matchbook: 'https://alstateuspsa.com' },
+  // Logo is the 2027 site's match-logo.webp (from Jeremy, Dec 15, 2026).
+  { year: 2027, host: 'Talladega Practical Shooters', location: 'Talladega, AL', venue: 'CMP Talladega Marksmanship Park', dates: 'Apr 29 - May 2, 2027', results: '', matchbook: 'https://alstateuspsa.com', logo: '/img/2027-match-logo.webp', logoAlt: '2027 USPSA Alabama State Championship: Forged in Fire logo' },
   { year: 2026, host: 'Talladega Practical Shooters', location: 'Talladega, AL', dates: '2026', results: '', matchbook: 'https://alstateuspsa.com' },
   { year: 2025, host: 'Rocket City Practical Shooters', location: '', dates: 'Apr 11-12, 2025', results: 'https://practiscore.com/results/all/bd334202-fa34-4b78-ab14-e0db09341e78', sponsor: 'Blue Bullets' },
   { year: 2024, host: 'Rocket City Practical Shooters', location: 'Woodville, AL', dates: 'May 16-18, 2024', results: 'https://practiscore.com/results/all/945287d3-07bb-4012-a2b0-d0ebb37b6d1e', sponsor: 'Blue Bullets' },

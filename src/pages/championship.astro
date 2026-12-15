@@ -20,7 +20,7 @@ const recent = (c: { year: number }) => c.year >= 2024;
 
     {featured && (
       <div class="card dark" style="max-width:720px">
-        {featured.logo && <img src={featured.logo} alt={`${featured.year} Alabama State Championship logo`} style="display:block;width:100%;max-width:360px;height:auto;margin:-0.25rem 0 1rem" />}
+        {featured.logo && <img src={featured.logo} alt={featured.logoAlt ?? `${featured.year} Alabama State Championship logo`} width="1254" height="1254" loading="eager" style="display:block;width:100%;max-width:320px;height:auto;margin:-0.25rem 0 1rem;border-radius:6px" />}
         <span class="eyebrow">{featured.year} Alabama State Championship</span>
         <h3>{featured.host || <Soon />}</h3>
         <p>{featured.venue ? `${featured.venue}, ` : ''}{featured.location}{featured.dates ? ` · ${featured.dates}` : ''}</p>
