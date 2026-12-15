@@ -1,0 +1,16 @@
+---
+import PageHead from '../../../components/PageHead.astro';
+import Base from '../../../layouts/Base.astro';
+import GovNav from '../../../components/GovNav.astro';
+import { Content } from '../../../docs/bylaws-2026-09-08.md';
+---
+<Base title="Bylaws: full text" description="Full text of the USPSA Alabama Section bylaws, revised September 8, 2026.">
+  <PageHead title="Alabama Section bylaws" eyebrow="Revised September 8, 2026" back={{ href: '/governance/bylaws/', label: 'Bylaws' }} />
+  <div class="container">
+    <GovNav />
+    <div class="callout"><p>Transcribed from the copy provided by the Section Coordinator. The wording is unchanged apart from layout, with two exceptions: representatives' email addresses are left out of Article 12, and stray copy-and-paste text is removed from the slot application.</p></div>
+    <article class="prose">
+      <Content />
+    </article>
+  </div>
+</Base>

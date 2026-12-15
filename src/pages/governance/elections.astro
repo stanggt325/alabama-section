@@ -2,26 +2,29 @@
 import PageHead from '../../components/PageHead.astro';
 import Base from '../../layouts/Base.astro';
 import GovNav from '../../components/GovNav.astro';
+import { SC_TERM } from '../../data/site';
 ---
 <Base title="Elections" description="How and when the Alabama Section elects its Section Coordinator.">
-  <PageHead title="Elections" lede="The Section Coordinator is elected by the member clubs, one vote per club. USPSA requires an election at least every two years; the Alabama bylaws set a one-year term running 1 April to 31 March." />
+  <PageHead title="Elections" lede="The Section Coordinator is elected by the member clubs, one vote per club. USPSA requires an election at least every two years; the Alabama bylaws set a two-year term, with elections in even-numbered years before 31 March." />
   <div class="container">
     <GovNav />
 
     <div class="prose">
       <h2>Current status</h2>
-      <p>Current Section Coordinator: Rodney Hawkins. Term dates and next election: <span class="soon">Coming soon</span>. Election notices are posted under <a href="/notices/">Notices</a>.</p>
+      <p>Current Section Coordinator: Rodney Hawkins, serving {SC_TERM.start} through {SC_TERM.end}. Next election: {SC_TERM.nextElection} (Bylaws Art. 7.D). Election notices are posted under <a href="/notices/">Notices</a>.</p>
 
       <h2>Who may serve</h2>
       <ul>
         <li>Current USPSA membership (at least annual) throughout the term.</li>
         <li>NROI Range Officer (Level I) or higher certification.</li>
-        <li>Policy §3.2. Losing either qualification vacates the office.</li>
+        <li>Policy §3.2; Bylaws Art. 7.D. Losing either qualification vacates the office.</li>
+        <li>The elected Section Coordinator must be confirmed by the USPSA President (Art. 7.D).</li>
       </ul>
 
       <h2>How the vote works</h2>
       <ul>
-        <li>Held at an Executive Committee meeting, normally the annual meeting at the Section Championship (Bylaws Art. 6, 7.D).</li>
+        <li>Held by the Executive Committee every even-numbered year before 31 March, provided there are at least two candidates (Bylaws Art. 7.D). The term is two years, following the Section's fiscal year of 1 April to 31 March.</li>
+        <li>Committee meetings, including the vote, may be held electronically (Art. 6.C).</li>
         <li>One vote per member club, cast by the club president or their designated representative (Art. 5, 8). No one may represent more than one club.</li>
         <li>A majority of the committee is a quorum (Art. 6.B).</li>
         <li>The Section Coordinator serves until they resign, relinquish the office, a successor is elected, or the Area Director removes them for cause (Policy §3.3).</li>
@@ -38,7 +41,7 @@ import GovNav from '../../components/GovNav.astro';
       <ol>
         <li>Report the result to the Area 6 Director and the USPSA national office.</li>
         <li>Send USPSA the current bylaws (required at every election, Policy §2.6(b)).</li>
-        <li>Transfer Section funds and records to the incoming Section Coordinator by 15 January of the new term (Bylaws Art. 7.E).</li>
+        <li>Transfer Section funds and records to the incoming Section Coordinator by 30 June of the new term (Bylaws Art. 7.E).</li>
         <li>Update the <a href="/governance/">officers table</a> on this site and post a notice.</li>
       </ol>
     </div>

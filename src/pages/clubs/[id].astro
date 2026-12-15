@@ -24,6 +24,7 @@ const d = club.data;
           <dt>USPSA club ID</dt><dd>{d.uspsaId}</dd>
           <dt>Matches</dt><dd>{d.schedule ?? <span class="soon">Coming soon</span>}</dd>
           <dt>Address</dt><dd>{d.address ? (d.mapUrl ? <a href={d.mapUrl} rel="noopener" target="_blank">{d.address}</a> : d.address) : <span class="soon">Coming soon</span>}</dd>
+          <dt>Executive Committee rep</dt><dd>{d.representative ?? <span class="soon">Coming soon</span>}</dd>
           <dt>Contact</dt><dd>{d.contact ?? <span class="soon">Coming soon</span>}</dd>
         </dl>
       </div>

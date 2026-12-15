@@ -10,13 +10,21 @@ export const SITE = {
   webmaster: 'webmaster@alabamauspsa.org',
 };
 
-// Section officers. The 2019 bylaws define only the Section Coordinator (Art. 4.A);
+// Section officers. The bylaws define only the Section Coordinator (Art. 4.A);
 // Webmaster is an appointed, non-voting role. The Executive Committee (club
 // representatives, Art. 4.B) is listed separately from club data.
 export const OFFICERS = [
-  { role: 'Section Coordinator', name: 'Rodney Hawkins', club: '', email: '' },
-  { role: 'Webmaster', name: 'Jeremy Hughes', club: '', email: 'webmaster@alabamauspsa.org' },
+  { role: 'Section Coordinator', name: 'Rodney Hawkins', club: '', email: '', term: 'Apr 1, 2026 - Mar 31, 2028' },
+  { role: 'Webmaster', name: 'Jeremy Hughes', club: '', email: 'webmaster@alabamauspsa.org', term: 'Appointed' },
 ];
+
+// Current Section Coordinator term. Bylaws Art. 7.D (rev. Sep 8, 2026): two-year term,
+// fiscal year 1 Apr - 31 Mar, election every even year before 31 March.
+export const SC_TERM = {
+  start: 'April 1, 2026',
+  end: 'March 31, 2028',
+  nextElection: 'by March 31, 2028',
+};
 
 export const AREA_DIRECTOR = {
   name: 'Billy Herrington',
@@ -31,6 +39,7 @@ export type ChampionshipYear = {
   dates: string;
   results: string;
   matchbook?: string;
+  sponsor?: string;
 };
 
 // Section Championship history. Older links point at the Wayback Machine because
@@ -38,8 +47,8 @@ export type ChampionshipYear = {
 export const CHAMPIONSHIP_HISTORY: ChampionshipYear[] = [
   { year: 2027, host: 'Talladega Practical Shooters', location: 'Talladega, AL', dates: 'Apr 29 - May 1, 2027', results: '' },
   { year: 2026, host: 'Talladega Practical Shooters', location: 'Talladega, AL', dates: '2026', results: '', matchbook: 'https://alstateuspsa.com' },
-  { year: 2025, host: 'TBD', location: '', dates: '', results: '' },
-  { year: 2024, host: 'Rocket City Practical Shooters', location: 'Woodville, AL', dates: 'May 16-18, 2024', results: '' },
+  { year: 2025, host: 'Rocket City Practical Shooters', location: 'Woodville, AL', dates: 'Apr 11-12, 2025', results: 'https://practiscore.com/results/all/bd334202-fa34-4b78-ab14-e0db09341e78', sponsor: 'Blue Bullets' },
+  { year: 2024, host: 'Rocket City Practical Shooters', location: 'Woodville, AL', dates: 'May 16-18, 2024', results: 'https://practiscore.com/results/all/945287d3-07bb-4012-a2b0-d0ebb37b6d1e', sponsor: 'Blue Bullets' },
   { year: 2023, host: '', location: '', dates: '', results: 'https://practiscore.com/results/new/219458' },
   { year: 2022, host: '', location: '', dates: '', results: 'https://practiscore.com/results/new/161405' },
   { year: 2019, host: '', location: '', dates: '', results: 'https://practiscore.com/results/new/76329' },
@@ -54,10 +63,12 @@ export const CHAMPIONSHIP_HISTORY: ChampionshipYear[] = [
   { year: 2010, host: '', location: '', dates: '', results: 'https://web.archive.org/web/20131207033410/http://uspsaalabamasection.org/scores/AL2010Results.html' },
 ];
 
-// Bylaws versions. The current file is the 2019 revision recovered from the
-// Wayback Machine. TODO: replace with the signed current copy from the SC.
+// Bylaws versions. The current revision (Sep 8, 2026) came from the Section Coordinator
+// as an unsigned Word file on Dec 14, 2026. It is published as web text at
+// /governance/bylaws/text/ rather than as a file, because the file lists the Executive
+// Committee's personal email addresses. TODO: signed copy; USPSA filing confirmation.
 export const BYLAWS = {
-  current: { label: 'Alabama Section Bylaws (rev. March 25, 2019)', file: '/docs/alabama-section-bylaws-2019.pdf' },
+  current: { label: 'Alabama Section Bylaws (rev. September 8, 2026)', file: '/governance/bylaws/text/' },
   history: [
     { label: '2019 revision', file: '/docs/alabama-section-bylaws-2019.pdf' },
     { label: '2017 revision (archive.org)', file: 'https://web.archive.org/web/20180831071808/http://uspsaalabamasection.org/docs/alabamasectionbylaws20170418.pdf' },

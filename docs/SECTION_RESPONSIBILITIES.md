@@ -9,7 +9,7 @@ on the site maps to an obligation in one of the three documents below.
 |---|---|---|
 | **USPSA Amended & Restated Bylaws** (10 Mar 2026) | Corporate bylaws. §11.11 incorporates the Section policy as Exhibit G. §3.05 defines club membership. | https://storage.uspsa.org/bylaws/10MAR2026/USPSA%20-%20AR%20Bylaws.pdf |
 | **Section Operations and Governance Policy** (Oct/Nov 2025) | The document that actually defines Sections, Section Coordinators, and their duties. Reviewed biennially by the Board. | https://s3.uspsa.io/bylaws/OCT2025/USPSA%20-%20Section%20Operations%20And%20Governance%20Policy.pdf |
-| **Alabama Section Bylaws** (rev. 25 Mar 2019) | The Section's own bylaws, subordinate to the above. Recovered from the Wayback Machine; the previous site is gone. Copy at `public/docs/alabama-section-bylaws-2019.pdf`. | https://web.archive.org/web/20220423042106/http://uspsaalabamasection.org/docs/alabamasectionbylaws2019.pdf |
+| **Alabama Section Bylaws** (rev. 8 Sep 2026) | The Section's own bylaws, subordinate to the above. Unsigned copy from the SC, Dec 14 2026; text at `src/docs/bylaws-2026-09-08.md`. The 2019 revision below is kept for history. Notes in this file that cite 2019 article text are marked; the 2026 revision changed Art. 6, 7.D, 7.E and 11. | https://web.archive.org/web/20220423042106/http://uspsaalabamasection.org/docs/alabamasectionbylaws2019.pdf |
 
 Also useful: Eastern Colorado Section bylaws (2024) and Northeast Section bylaws as
 examples of more fully specified Section bylaws (notice periods, treasurer, webmaster,
@@ -83,7 +83,7 @@ bylaws, provide financial accounting to member clubs, maintain membership and NR
   apply (§2.6(c)). Failing to maintain current bylaws for **two consecutive years** is
   grounds for **dissolution** (§8.1(b)).
 
-### Known conflict to fix
+### Known conflict (fixed in the Sep 8, 2026 revision: Art. 11 now uses applications and a club-president vote)
 
 AL Bylaws Art. 11.A: "IF additional slots remain for any division, the Section
 Coordinator shall conduct a **random drawing** for the slots." This contradicts Policy

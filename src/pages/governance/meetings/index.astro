@@ -4,6 +4,9 @@ import PageHead from '../../../components/PageHead.astro';
 import Base from '../../../layouts/Base.astro';
 import GovNav from '../../../components/GovNav.astro';
 import { fmtDate } from '../../../lib/dates';
+import { CHAMPIONSHIP_HISTORY } from '../../../data/site';
+
+const nextChamp = CHAMPIONSHIP_HISTORY.find((c) => c.year === 2027);
 
 const minutes = (await getCollection('minutes')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const upcoming = (await getCollection('events'))
@@ -11,7 +14,7 @@ const upcoming = (await getCollection('events'))
   .sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
 ---
 <Base title="Meetings & minutes" description="Alabama Section Executive Committee meeting schedule and minutes.">
-  <PageHead title="Meetings &amp; minutes" lede="The Executive Committee meets at least once a year, during or immediately after the Section Championship (Bylaws Art. 6). Special meetings may be called by the Section Coordinator or any two committee members and may be held electronically." />
+  <PageHead title="Meetings &amp; minutes" lede="The Executive Committee meets at least once a year, within one month of the Section Championship (Bylaws Art. 6). Special meetings may be called by the Section Coordinator or any two committee members. Any meeting may be held electronically (Art. 6.C)." />
   <div class="container">
     <GovNav />
 
@@ -21,7 +24,12 @@ const upcoming = (await getCollection('events'))
         <ul>
           {upcoming.map((e) => <li><strong>{fmtDate(e.data.start)}</strong> — {e.data.title}{e.data.location ? `, ${e.data.location}` : ''}</li>)}
         </ul>
-      ) : <p>No meeting scheduled. Meeting notices are posted under <a href="/notices/">Notices</a>.</p>}
+      ) : (
+        <>
+          <p><strong>2027 annual meeting:</strong> to be held virtually, within one month of the {nextChamp ? `${nextChamp.year} Section Championship (${nextChamp.dates})` : 'Section Championship'}. Date and time: <span class="soon">Coming soon</span></p>
+          <p>The meeting notice will be posted under <a href="/notices/">Notices</a>.</p>
+        </>
+      )}
     </section>
 
     <section class="section">

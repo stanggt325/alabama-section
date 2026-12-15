@@ -41,6 +41,9 @@ const clubs = defineCollection({
     // Free-text match cadence, e.g. "2nd Saturday monthly". Verify with the club.
     schedule: z.string().optional(),
     contact: z.string().optional(),
+    // Executive Committee representative (club president or designee, Bylaws Art. 4.B, 8).
+    // Name only; representatives' email addresses are not published.
+    representative: z.string().optional(),
     address: z.string().optional(),
     mapUrl: z.string().url().optional(),
     active: z.boolean().default(true),

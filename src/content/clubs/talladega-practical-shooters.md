@@ -1,6 +1,7 @@
 ---
 name: Talladega Practical Shooters
 uspsaId: AL05
+representative: Jim Palmer
 city: Talladega
 region: Central
 website: https://thecmp.org/competitions/talladega-marksmanship-park/

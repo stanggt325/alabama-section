@@ -20,23 +20,25 @@ Sections, or USPSA national news in Notices or the Calendar. Those live on uspsa
 
 ## Blocked on Rodney (Section Coordinator)
 
-- [ ] **Executive Committee names.** One representative per club, into the `contact`
-      field of each `src/content/clubs/*.md`. Feeds both the club page and the
-      Governance table.
-- [ ] **His term dates and the next election date.** `/governance/elections/`.
-- [ ] **Signed current bylaws.** Confirm the 2019 revision is what USPSA has on file, or
-      supply the newer one. Replace `public/docs/alabama-section-bylaws-2019.pdf` and
-      the labels in `BYLAWS` in `src/data/site.ts`.
-- [ ] **2027 Nationals slot application process.** Window, what to submit, where, and
-      the written evaluation order (Championship placement → other Section matches →
-      club membership/volunteering). Post as a `nationals-slots` Notice; the
-      `/nationals-slots/` page links to Notices for it.
-- [ ] **2027 Executive Committee meeting date/time.** Currently "to be confirmed" in
-      `src/content/events/2027-executive-committee-annual-meeting.md`.
+- [x] **Executive Committee names.** From Bylaws Art. 12 (Sep 8, 2026), in the
+      `representative` field of each `src/content/clubs/*.md`. Names only; their
+      emails are not published without Jeremy's OK.
+- [x] **His term dates and the next election date.** Apr 1, 2026 - Mar 31, 2028; next
+      election by Mar 31, 2028. `SC_TERM` in `src/data/site.ts`.
+- [ ] **Signed current bylaws.** The Sep 8, 2026 revision (unsigned Word copy) is now
+      the current text at `/governance/bylaws/text/` (`src/docs/bylaws-2026-09-08.md`).
+      Still needed: a signed copy and confirmation that USPSA has it on file.
+- [ ] **2027 Nationals slot application window.** The method is now on
+      `/nationals-slots/` from Bylaws Art. 11 (champions first, then at-large by
+      application and club-president vote) and the application form is posted. Still
+      needed: window, deadline, and how to submit, as a `nationals-slots` Notice.
+- [ ] **2027 Executive Committee meeting date/time.** Virtual, within one month of the
+      Championship (Art. 6). Shown as Coming soon on `/governance/meetings/`; add an
+      event under `src/content/events/` once the date is set.
 - [ ] **2026 financial accounting** (opening balance, income, expenses, closing) for
       `/governance/finances/`. Policy §5.3 requires it annually to the clubs.
-- [ ] **2025 and 2024 Championship results links**, and the 2025 host. `CHAMPIONSHIP_HISTORY`
-      in `src/data/site.ts`. (2010–2023 are already linked.)
+- [x] **2025 and 2024 Championship results links**, and the 2025 host. `CHAMPIONSHIP_HISTORY`
+      in `src/data/site.ts`.
 
 ## Blocked on the clubs (collect via Rodney or directly)
 
@@ -50,10 +52,10 @@ For each of the nine clubs, in `src/content/clubs/<club>.md`:
 | Club | ID | Status |
 |---|---|---|
 | Brocks Gap Practical Shooters | AL16 | pending |
-| Central Alabama Sport Shooters Assn | AL02 | pending |
+| Central Alabama Sport Shooters | AL02 | pending |
 | Dothan Practical Shooters | AL18 | pending |
 | East Alabama Gun Club | AL17 | pending |
-| Last Resort Training and Range | AL20 | pending |
+| Last Resort Guns | AL20 | pending |
 | Mobile Pistol Shooters Assn | AL03 | pending |
 | Practical Shooters of Central Alabama | AL10 | pending |
 | Rocket City Practical Shooters | AL13 | pending |
@@ -67,10 +69,10 @@ listing is the source and it lags club changes.
 - [ ] A Section logo or the USPSA Alabama Section mark, if one exists, for the header
       and favicon (currently a plain "AL" tile).
 - [ ] A first real Notice from Rodney (introduction, what the site is for, the slot
-      process change). Replaces the "new website" notice as the pinned item.
-- [ ] Bylaws amendment draft fixing Art. 11 (slots by lot) and adding a notice period,
-      for the next Executive Committee meeting. Not needed for the site, but the site
-      currently says one is pending.
+      process change). Replaces the "new website" notice as the pinned item. Drafted
+      Dec 15, 2026; waiting on Rodney's OK.
+- [x] Art. 11 slots by lot: fixed in the Sep 8, 2026 revision (application + vote).
+- [ ] Bylaws amendment adding a notice period for meetings and amendments.
 
 ## Definition of "live"
 
