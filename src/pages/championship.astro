@@ -19,16 +19,18 @@ const recent = (c: { year: number }) => c.year >= 2024;
   <div class="container">
 
     {featured && (
-      <div class="card dark" style="max-width:720px">
-        {featured.logo && <img src={featured.logo} alt={featured.logoAlt ?? `${featured.year} Alabama State Championship logo`} width="1254" height="1254" loading="eager" style="display:block;width:100%;max-width:320px;height:auto;margin:-0.25rem 0 1rem;border-radius:6px" />}
-        <span class="eyebrow">{featured.year} Alabama State Championship</span>
-        <h3>{featured.host || <Soon />}</h3>
-        <p>{featured.venue ? `${featured.venue}, ` : ''}{featured.location}{featured.dates ? ` · ${featured.dates}` : ''}</p>
-        <p>
-          {featured.matchbook && <a class="btn btn-primary" href={featured.matchbook} rel="noopener" target="_blank">Championship site</a>}
-          {featured.results && <> <a class="btn btn-outline" href={featured.results} rel="noopener" target="_blank">Results</a></>}
-        </p>
-        <p class="meta">Match details, stages, and the PractiScore match page are on the championship site. Section business about the match is posted under <a href="/notices/">Notices</a>.</p>
+      <div class={`card dark champ-card${featured.logo ? '' : ' no-logo'}`}>
+        {featured.logo && <img class="champ-logo" src={featured.logo} alt={featured.logoAlt ?? `${featured.year} Alabama State Championship logo`} width="1254" height="1254" loading="eager" />}
+        <div class="champ-body">
+          <span class="eyebrow">{featured.year} Alabama State Championship</span>
+          <h3>{featured.host || <Soon />}</h3>
+          <p>{featured.venue ? `${featured.venue}, ` : ''}{featured.location}{featured.dates ? ` · ${featured.dates}` : ''}</p>
+          <p>
+            {featured.matchbook && <a class="btn btn-primary" href={featured.matchbook} rel="noopener" target="_blank">Championship site</a>}
+            {featured.results && <> <a class="btn btn-outline" href={featured.results} rel="noopener" target="_blank">Results</a></>}
+          </p>
+          <p class="champ-note">Match details, stages, and the PractiScore match page are on the championship site. Section business about the match is posted under <a href="/notices/">Notices</a>.</p>
+        </div>
       </div>
     )}
 

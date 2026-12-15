@@ -231,6 +231,17 @@ p { margin: 0 0 1em; }
 .card.dark h3, .card.dark h3 a { color: var(--white); }
 .card.dark p { color: #cfccc6; }
 
+/* Championship page: featured match card, logo left and text right; stacks on narrow screens. */
+.champ-card { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 2rem; align-items: center; }
+.champ-card.no-logo { grid-template-columns: 1fr; }
+.champ-logo { display: block; width: 100%; height: auto; border-radius: 6px; }
+.champ-body > :last-child { margin-bottom: 0; }
+.champ-note { font-size: 0.85rem; }
+@media (max-width: 640px) {
+  .champ-card { grid-template-columns: 1fr; gap: 1.25rem; }
+  .champ-logo { max-width: 320px; }
+}
+
 /* Category rule on notice cards */
 .card[data-cat] { border-top: 4px solid var(--line-2); }
 .card[data-cat="election"], .card[data-cat="bylaws"] { border-top-color: var(--crimson); }
