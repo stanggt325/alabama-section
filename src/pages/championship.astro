@@ -5,8 +5,10 @@ import Soon from '../components/Soon.astro';
 import { CHAMPIONSHIP_HISTORY } from '../data/site';
 
 const year = new Date().getFullYear();
-const current = CHAMPIONSHIP_HISTORY.find((c) => c.year === year);
-const next = CHAMPIONSHIP_HISTORY.find((c) => c.year === year + 1);
+// One featured card: next year's match once its host is set, otherwise this year's.
+const hasHost = (c?: { host: string }) => !!c && !!c.host && c.host !== 'TBD';
+const nextYear = CHAMPIONSHIP_HISTORY.find((c) => c.year === year + 1);
+const featured = hasHost(nextYear) ? nextYear : CHAMPIONSHIP_HISTORY.find((c) => c.year === year);
 // Recent years get a "Coming soon" pill for missing data; older gaps are just unknown.
 const recent = (c: { year: number }) => c.year >= 2024;
 ---
@@ -16,28 +18,19 @@ const recent = (c: { year: number }) => c.year >= 2024;
   </PageHead>
   <div class="container">
 
-    <div class="grid grid-2">
-      {current && (
-        <div class="card dark">
-          <img src="/img/state-championship-logo.png" alt="" width="600" height="300" style="display:block;width:100%;max-width:360px;margin:-0.25rem 0 1rem" />
-          <span class="eyebrow">{current.year}</span>
-          <h3>{current.host || <Soon />}</h3>
-          <p>{current.location}{current.dates ? ` · ${current.dates}` : ''}</p>
-          <p>
-            {current.matchbook && <a class="btn btn-primary" href={current.matchbook} rel="noopener" target="_blank">Match book &amp; stages</a>}
-            {current.results && <> <a class="btn btn-outline" href={current.results} rel="noopener" target="_blank">Results</a></>}
-          </p>
-        </div>
-      )}
-      {next && next.host && next.host !== 'TBD' && (
-        <div class="card">
-          <span class="eyebrow">{next.year}</span>
-          <h3>{next.host}</h3>
-          <p>{next.location}{next.dates ? ` · ${next.dates}` : ''}</p>
-          <p>Registration opens on PractiScore. Watch <a href="/notices/">Section notices</a>.</p>
-        </div>
-      )}
-    </div>
+    {featured && (
+      <div class="card dark" style="max-width:720px">
+        {featured.logo && <img src={featured.logo} alt={`${featured.year} Alabama State Championship logo`} style="display:block;width:100%;max-width:360px;height:auto;margin:-0.25rem 0 1rem" />}
+        <span class="eyebrow">{featured.year} Alabama State Championship</span>
+        <h3>{featured.host || <Soon />}</h3>
+        <p>{featured.venue ? `${featured.venue}, ` : ''}{featured.location}{featured.dates ? ` · ${featured.dates}` : ''}</p>
+        <p>
+          {featured.matchbook && <a class="btn btn-primary" href={featured.matchbook} rel="noopener" target="_blank">Championship site</a>}
+          {featured.results && <> <a class="btn btn-outline" href={featured.results} rel="noopener" target="_blank">Results</a></>}
+        </p>
+        <p class="meta">Match details, stages, and the PractiScore match page are on the championship site. Section business about the match is posted under <a href="/notices/">Notices</a>.</p>
+      </div>
+    )}
 
     <section class="section">
       <h2>How the Championship works</h2>
