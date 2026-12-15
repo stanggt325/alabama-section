@@ -11,7 +11,8 @@ Sections, or USPSA national news in Notices or the Calendar. Those live on uspsa
 
 - [ ] **Domain.** Register alabamauspsa.org (it does not resolve yet), add it under the
       Pages project → Custom domains. `site` in `astro.config.mjs` is already set.
-- [ ] **Section email.** Decide the mailbox (e.g. `coordinator@alabamauspsa.org` via
+- [x] **Section email (interim).** Rodney's Gmail is live as `SITE.email` (his request,
+      Dec 14 2026). A coordinator@ forward is still optional. Original item: decide the mailbox (e.g. `coordinator@alabamauspsa.org` via
       Cloudflare Email Routing → Rodney's inbox), then set `SITE.email` and the officer
       emails in `src/data/site.ts`. Contact page shows a pill until this exists.
 - [ ] **Move the 2026 match book** under `/championship/2026/` and redirect

@@ -5,8 +5,9 @@ export const SITE = {
   shortName: 'Alabama Section',
   tagline: 'The local link to USPSA for Alabama clubs and shooters.',
   area: 'Area 6',
-  // Section Coordinator mailbox. Empty until Email Routing forwards it (pending Rodney).
-  email: '',
+  // Section Coordinator contact. Rodney asked (Dec 14, 2026) that members use his Gmail
+  // until a coordinator@alabamauspsa.org forward exists.
+  email: 'rodney.hawkinsau@gmail.com',
   webmaster: 'webmaster@alabamauspsa.org',
 };
 
@@ -14,7 +15,7 @@ export const SITE = {
 // Webmaster is an appointed, non-voting role. The Executive Committee (club
 // representatives, Art. 4.B) is listed separately from club data.
 export const OFFICERS = [
-  { role: 'Section Coordinator', name: 'Rodney Hawkins', club: '', email: '', term: 'Apr 1, 2026 - Mar 31, 2028' },
+  { role: 'Section Coordinator', name: 'Rodney Hawkins', club: '', email: SITE.email, term: 'Apr 1, 2026 - Mar 31, 2028' },
   { role: 'Webmaster', name: 'Jeremy Hughes', club: '', email: 'webmaster@alabamauspsa.org', term: 'Appointed' },
 ];
 
