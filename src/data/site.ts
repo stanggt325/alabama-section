@@ -55,8 +55,8 @@ export const CHAMPIONSHIP_HISTORY: ChampionshipYear[] = [
   { year: 2027, host: 'Talladega Practical Shooters', location: 'Talladega, AL', venue: 'CMP Talladega Marksmanship Park', dates: 'Apr 29 - May 2, 2027', results: '', registration: 'https://practiscore.com/2027-uspsa-alabama-state-championship-at-cmp/register', matchbook: 'https://alstateuspsa.com', logo: '/img/2027-match-logo.webp', logoAlt: '2027 USPSA Alabama State Championship: Forged in Fire logo' },
   // 2026 dates and results from Jeremy, Dec 15, 2026. alstateuspsa.com now shows 2027, so no match book link.
   { year: 2026, host: 'Talladega Practical Shooters', location: 'Talladega, AL', dates: 'Jun 11-14, 2026', results: 'https://practiscore.com/results/all/4a4b9bba-2fc4-41da-b517-4839308006a1' },
-  { year: 2025, host: 'Rocket City Practical Shooters', location: 'Woodville, AL', dates: 'Apr 11-12, 2025', results: 'https://practiscore.com/results/all/bd334202-fa34-4b78-ab14-e0db09341e78', sponsor: 'Blue Bullets' },
-  { year: 2024, host: 'Rocket City Practical Shooters', location: 'Woodville, AL', dates: 'May 16-18, 2024', results: 'https://practiscore.com/results/all/945287d3-07bb-4012-a2b0-d0ebb37b6d1e', sponsor: 'Blue Bullets' },
+  { year: 2025, host: 'Rocket City Practical Shooters', location: 'Woodville, AL', dates: 'Apr 11-12, 2025', results: 'https://practiscore.com/results/all/bd334202-fa34-4b78-ab14-e0db09341e78' },
+  { year: 2024, host: 'Rocket City Practical Shooters', location: 'Woodville, AL', dates: 'May 16-18, 2024', results: 'https://practiscore.com/results/all/945287d3-07bb-4012-a2b0-d0ebb37b6d1e' },
   { year: 2023, host: '', location: '', dates: '', results: 'https://practiscore.com/results/new/219458' },
   { year: 2022, host: '', location: '', dates: '', results: 'https://practiscore.com/results/new/161405' },
   { year: 2019, host: '', location: '', dates: '', results: 'https://practiscore.com/results/new/76329' },
