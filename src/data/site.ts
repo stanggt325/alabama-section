@@ -5,9 +5,10 @@ export const SITE = {
   shortName: 'Alabama Section',
   tagline: 'The local link to USPSA for Alabama clubs and shooters.',
   area: 'Area 6',
-  // Section Coordinator contact. Rodney asked (Dec 14, 2026) that members use his Gmail
-  // until a coordinator@alabamauspsa.org forward exists.
-  email: 'rodney.hawkinsau@gmail.com',
+  // Section Coordinator contact. Role address, forwarded by Cloudflare Email Routing to the
+  // current coordinator's inbox (set up Dec 15, 2026). Change the forward, not this, when
+  // the coordinator changes.
+  email: 'coordinator@alabamauspsa.org',
   webmaster: 'webmaster@alabamauspsa.org',
 };
 
