@@ -23,3 +23,12 @@ CREATE TABLE IF NOT EXISTS slot_applications (
   email_sent          INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_slot_apps_ip_time ON slot_applications (ip_hash, submitted_at);
+
+-- Dec 18, 2026: questions added from the bylaws text (Art. 3.B, 11.A-C).
+-- Run once on each database; new columns default to '' for rows already stored.
+ALTER TABLE slot_applications ADD COLUMN al_resident         TEXT NOT NULL DEFAULT '';
+ALTER TABLE slot_applications ADD COLUMN section_matches     TEXT NOT NULL DEFAULT '';
+ALTER TABLE slot_applications ADD COLUMN uspsa_good_standing TEXT NOT NULL DEFAULT '';
+ALTER TABLE slot_applications ADD COLUMN applying_as         TEXT NOT NULL DEFAULT '';
+ALTER TABLE slot_applications ADD COLUMN champion_title      TEXT NOT NULL DEFAULT '';
+ALTER TABLE slot_applications ADD COLUMN volunteer_hours     TEXT NOT NULL DEFAULT '';

@@ -367,3 +367,4 @@ dl.kv dd { margin: 0; }
 .form-status.error { color: var(--crimson); font-weight: 600; }
 .app-done { max-width: 760px; margin: 1.5rem 0 4rem; padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: var(--radius); background: var(--white); }
 .app-done h2 { margin-top: 0; }
+.app-form label.short input { max-width: 10rem; }

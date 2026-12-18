@@ -47,7 +47,9 @@ emails the notification through the `alabama-section-mailer` Worker (source in
 `workers/mailer/`, deployed by hand; Pages Functions can't hold a `send_email` binding).
 `export.js` serves every application as `.xlsx`, only behind an HMAC-signed link that
 expires after 30 days (`functions/_lib/sign.js`). Fields live in
-`src/lib/slot-application.js`; table in `db/schema.sql`.
+`src/lib/slot-application.js`; table in `db/schema.sql`. Besides the bylaws' sample
+application, the form asks residency, good standing, champion vs at-large, and volunteer
+hours, because Art. 3.B and 11 require them (Jeremy, Dec 18, 2026).
 
 Bindings are set on the Pages project, not in a config file, and differ per environment:
 previews (dev) use D1 `alabama-section-slots-dev` and email `NOTIFY_TO` = Jeremy;

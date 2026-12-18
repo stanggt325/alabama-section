@@ -14,7 +14,7 @@ export function escHtml(s) {
 /** Spreadsheet header + rows for every application, newest last. */
 export function exportTable(rows) {
   const headers = ['#', 'Submitted (Central)', 'Nationals year', ...FIELDS.map((f) => f.label)];
-  const widths = [6, 22, 10, 24, 14, 28, 16, 16, 10, 50, 50, 12, 40, 12, 30, 50, 50];
+  const widths = [6, 22, 10, ...FIELDS.map((f) => f.width || 18)];
   const body = rows.map((r) => [r.id, centralTime(r.submitted_at), r.slot_year, ...FIELDS.map((f) => r[f.col] ?? '')]);
   return { headers, rows: body, widths };
 }

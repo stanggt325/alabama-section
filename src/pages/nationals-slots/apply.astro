@@ -40,6 +40,31 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
       </fieldset>
 
       <fieldset>
+        <legend>Eligibility</legend>
+        <div class="yn" role="radiogroup" aria-labelledby="res-q">
+          <span id="res-q">Are you a resident of the State of Alabama?</span>
+          <label class="inline"><input type="radio" name="al_resident" value="Yes" required /> Yes</label>
+          <label class="inline"><input type="radio" name="al_resident" value="No" /> No</label>
+        </div>
+        <label>If no, please list the Alabama Section matches you attend regularly. A non-resident may be awarded an unclaimed slot at the Section Coordinator's discretion (Art. 11.C).
+          <textarea name="section_matches" rows="3" maxlength="2000"></textarea>
+        </label>
+        <div class="yn" role="radiogroup" aria-labelledby="gs-q">
+          <span id="gs-q">Are you a USPSA member in good standing?</span>
+          <label class="inline"><input type="radio" name="uspsa_good_standing" value="Yes" required /> Yes</label>
+          <label class="inline"><input type="radio" name="uspsa_good_standing" value="No" /> No</label>
+        </div>
+        <div class="yn" role="radiogroup" aria-labelledby="as-q">
+          <span id="as-q">Are you applying as a Section Champion or for an at-large slot?</span>
+          <label class="inline"><input type="radio" name="applying_as" value="Section Champion" required /> Section Champion</label>
+          <label class="inline"><input type="radio" name="applying_as" value="At-large" /> At-large</label>
+        </div>
+        <label>If Section Champion, please list the division and year of your Section Champion title.
+          <input name="champion_title" type="text" maxlength="200" />
+        </label>
+      </fieldset>
+
+      <fieldset>
         <legend>Local Match Performance</legend>
         <label>Please list all local matches from the previous calendar year along with overall and division placement.
           <textarea name="local_matches" rows="6" maxlength="6000" required></textarea>
@@ -56,11 +81,11 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
       <fieldset>
         <legend>World Shoot</legend>
         <div class="yn" role="radiogroup" aria-labelledby="ws-q">
-          <span id="ws-q">Do you intend to qualify for and attend World Shoot?</span>
+          <span id="ws-q">Do you intend to qualify for and attend World Shoot, or another international match that requires Nationals participation?</span>
           <label class="inline"><input type="radio" name="world_shoot" value="Yes" required /> Yes</label>
           <label class="inline"><input type="radio" name="world_shoot" value="No" /> No</label>
         </div>
-        <label data-if="world_shoot">If yes, please list qualifying events along with your qualifying score for this World Shoot cycle.
+        <label>If yes, please list qualifying events along with your qualifying score for this World Shoot cycle.
           <textarea name="world_shoot_events" rows="4" maxlength="4000"></textarea>
         </label>
       </fieldset>
@@ -72,13 +97,16 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
           <label class="inline"><input type="radio" name="prior_slot" value="Yes" required /> Yes</label>
           <label class="inline"><input type="radio" name="prior_slot" value="No" /> No</label>
         </div>
-        <label data-if="prior_slot">If yes, please list the most recent slot received.
+        <label>If yes, please list the most recent slot received.
           <input name="prior_slot_detail" type="text" maxlength="1000" />
         </label>
       </fieldset>
 
       <fieldset>
         <legend>Volunteering</legend>
+        <label class="short">About how many hours did you volunteer with USPSA in the previous calendar year?
+          <input name="volunteer_hours" type="text" inputmode="decimal" maxlength="6" placeholder="40" required />
+        </label>
         <label>Please list all volunteer activities you have performed with respect to USPSA in the previous calendar year. Please include Match Director contact information, if applicable.
           <textarea name="volunteering" rows="6" maxlength="6000" required></textarea>
         </label>
@@ -115,12 +143,17 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
   const status = form.querySelector('.form-status') as HTMLElement;
   const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
 
-  // "If yes" boxes become required only when the answer is Yes.
-  const toggles: Record<string, string> = { world_shoot: 'world_shoot_events', prior_slot: 'prior_slot_detail' };
-  for (const [radio, detail] of Object.entries(toggles)) {
+  // Follow-up boxes ("If yes", "If no") become required only for the answer they follow.
+  const toggles: [string, string, string][] = [
+    ['world_shoot', 'Yes', 'world_shoot_events'],
+    ['prior_slot', 'Yes', 'prior_slot_detail'],
+    ['al_resident', 'No', 'section_matches'],
+    ['applying_as', 'Section Champion', 'champion_title'],
+  ];
+  for (const [radio, when, detail] of toggles) {
     const field = form.elements.namedItem(detail) as HTMLInputElement;
     form.querySelectorAll<HTMLInputElement>(`input[name=${radio}]`).forEach((r) =>
-      r.addEventListener('change', () => { field.required = r.value === 'Yes' && r.checked; }),
+      r.addEventListener('change', () => { if (r.checked) field.required = r.value === when; }),
     );
   }
 
@@ -154,6 +187,12 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
       status.textContent = 'Please fill in the highlighted fields.';
       status.classList.add('error');
       (form.querySelector('[aria-invalid]') as HTMLElement | null)?.focus();
+      return;
+    }
+    const token = (form.querySelector('[name="cf-turnstile-response"]') as HTMLInputElement | null)?.value;
+    if (!token) {
+      status.textContent = 'The spam check above is still working. If it shows a checkbox, tick it, then submit again.';
+      status.classList.add('error');
       return;
     }
     button.disabled = true;

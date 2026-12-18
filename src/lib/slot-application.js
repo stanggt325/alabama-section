@@ -20,25 +20,40 @@ export const CLASSIFICATIONS = ['GM', 'M', 'A', 'B', 'C', 'D', 'U'];
 
 export const YES_NO = ['Yes', 'No'];
 
+export const APPLYING_AS = ['Section Champion', 'At-large'];
+
 /**
- * Every field the form collects. `col` is the D1 column, `label` the spreadsheet header.
+ * Every field the form collects, in the order the email and spreadsheet show them.
+ * `col` is the D1 column, `label` the spreadsheet header, `width` its column width.
  * `max` caps length (Excel holds 32,767 characters a cell; we stay far below that).
+ * Fields marked "Art." were added from the bylaws text on Jeremy's word (Dec 18, 2026);
+ * the rest are the bylaws' sample application as written.
  */
 export const FIELDS = [
-  { col: 'name',               label: 'Name',                 max: 120 },
-  { col: 'uspsa_number',       label: 'USPSA number',         max: 20 },
-  { col: 'email',              label: 'Email',                max: 200 },
-  { col: 'phone',              label: 'Phone',                max: 40 },
-  { col: 'division',           label: 'Division',             max: 40,   options: DIVISIONS },
-  { col: 'classification',     label: 'Classification',       max: 4,    options: CLASSIFICATIONS },
-  { col: 'local_matches',      label: 'Local match performance', max: 6000 },
-  { col: 'major_matches',      label: 'Major match performance', max: 6000 },
-  { col: 'world_shoot',        label: 'Intends to attend World Shoot', max: 3, options: YES_NO },
-  { col: 'world_shoot_events', label: 'World Shoot qualifying events and scores', max: 4000, requiredIf: ['world_shoot', 'Yes'] },
-  { col: 'prior_slot',         label: 'Prior at-large slot from the Section', max: 3, options: YES_NO },
-  { col: 'prior_slot_detail',  label: 'Most recent at-large slot', max: 1000, requiredIf: ['prior_slot', 'Yes'] },
-  { col: 'volunteering',       label: 'Volunteering',         max: 6000 },
-  { col: 'additional_info',    label: 'Additional information', max: 6000 },
+  { col: 'name',               label: 'Name',                 max: 120,  width: 24 },
+  { col: 'uspsa_number',       label: 'USPSA number',         max: 20,   width: 14 },
+  { col: 'email',              label: 'Email',                max: 200,  width: 28 },
+  { col: 'phone',              label: 'Phone',                max: 40,   width: 16 },
+  // Art. 3.B: Section members are USPSA members in good standing who live in Alabama.
+  { col: 'al_resident',        label: 'Alabama resident',     max: 3,    width: 10, options: YES_NO },
+  // Art. 11.C: a nonmember may get an unclaimed slot if a regular at Section matches.
+  { col: 'section_matches',    label: 'Section matches attended regularly (non-residents)', max: 2000, width: 36, requiredIf: ['al_resident', 'No'] },
+  { col: 'uspsa_good_standing', label: 'USPSA member in good standing', max: 3, width: 12, options: YES_NO },
+  // Art. 11.A-B: champions first; champions apply only when slots run short.
+  { col: 'applying_as',        label: 'Applying as',          max: 20,   width: 16, options: APPLYING_AS },
+  { col: 'champion_title',     label: 'Section Champion title (division, year)', max: 200, width: 24, requiredIf: ['applying_as', 'Section Champion'] },
+  { col: 'division',           label: 'Division',             max: 40,   width: 16, options: DIVISIONS },
+  { col: 'classification',     label: 'Classification',       max: 4,    width: 10, options: CLASSIFICATIONS },
+  { col: 'local_matches',      label: 'Local match performance', max: 6000, width: 50 },
+  { col: 'major_matches',      label: 'Major match performance', max: 6000, width: 50 },
+  { col: 'world_shoot',        label: 'Intends to attend World Shoot or another international match', max: 3, width: 14, options: YES_NO },
+  { col: 'world_shoot_events', label: 'Qualifying events and scores', max: 4000, width: 40, requiredIf: ['world_shoot', 'Yes'] },
+  { col: 'prior_slot',         label: 'Prior at-large slot from the Section', max: 3, width: 12, options: YES_NO },
+  { col: 'prior_slot_detail',  label: 'Most recent at-large slot', max: 1000, width: 30, requiredIf: ['prior_slot', 'Yes'] },
+  // Art. 11.A asks for volunteer hours, which the sample application leaves out.
+  { col: 'volunteer_hours',    label: 'Volunteer hours (previous calendar year)', max: 6, width: 12, numeric: true },
+  { col: 'volunteering',       label: 'Volunteering',         max: 6000, width: 50 },
+  { col: 'additional_info',    label: 'Additional information', max: 6000, width: 50 },
 ];
 
 /** Strip control characters that break XML/email headers; keep tabs and newlines. */
@@ -71,6 +86,7 @@ export function validateApplication(input) {
     }
     if (v.length > f.max) errors[f.col] = `Keep this under ${f.max.toLocaleString('en-US')} characters.`;
     if (f.options && !f.options.includes(v)) errors[f.col] = 'Pick one of the listed options.';
+    if (f.numeric && !/^\d{1,4}(\.\d)?$/.test(v)) errors[f.col] = 'Enter a number of hours, like 40.';
   }
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = 'Enter a valid email address.';
   const num = data.uspsa_number.replace(/[\s-]/g, '');
