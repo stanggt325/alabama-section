@@ -59,11 +59,9 @@ production uses `alabama-section-slots` and emails Rodney's verified Gmail direc
 not to coordinator@). When the coordinator changes: verify the new address, add it to the
 mailer's `allowed_destination_addresses`, and update production `NOTIFY_TO`.
 
-Each applicant also gets a copy of their answers (no spreadsheet link) through the mailer's
-unrestricted `APPLICANT_EMAIL` binding; the success page says whether it went and offers a
-printable copy. On the Workers Free plan Cloudflare only sends to verified addresses, so real
-applicants get no email copy unless the account moves to Workers Paid and alabamauspsa.org is
-onboarded as an Email Sending domain.
+Applicants get no email copy: on the Workers Free plan Cloudflare only sends to verified
+addresses, and Jeremy chose a printable copy on the confirmation page over Workers Paid
+(Dec 18, 2026).
 
 ## House rules for this site
 

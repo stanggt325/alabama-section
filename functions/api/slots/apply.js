@@ -6,7 +6,8 @@
 //   NOTIFY_TO          who gets the coordinator email (with the spreadsheet link); comma-separated.
 //                      Previews: webmaster + coordinator (to preview the format); main: coordinator.
 //                      Each must be a verified destination address in Email Routing.
-// The applicant also gets a copy of their answers, without the spreadsheet link.
+// The applicant gets no email (Cloudflare's free plan only sends to verified addresses);
+// the confirmation page shows their answers to print or save instead (Jeremy, Dec 18, 2026).
 //   TURNSTILE_SECRET   Cloudflare Turnstile secret (spam check)
 //   EXPORT_SIGNING_KEY signs the spreadsheet link; also salts the IP hash
 import { FIELDS, SLOT_YEAR, validateApplication } from '../../../src/lib/slot-application.js';
@@ -70,15 +71,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   // Coordinator email goes out after responding, so a slow send never fails the submission.
   waitUntil(notify(env, new URL(request.url).origin, id, submittedAt, d).catch((e) => console.error('notify failed', e)));
 
-  // The applicant's copy is awaited (with a time limit) so the page can say whether it went.
-  // On Cloudflare's free Workers plan this only reaches verified addresses, so it can fail;
-  // the page then offers a printable copy instead.
-  const copySent = await Promise.race([
-    applicantCopy(env, id, submittedAt, d).then(() => true, (e) => { console.error('applicant copy failed', e); return false; }),
-    new Promise((r) => setTimeout(() => r(false), 8000)),
-  ]);
-
-  return json(200, { ok: true, id, copySent });
+  return json(200, { ok: true, id });
 }
 
 const recipients = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
@@ -93,29 +86,6 @@ async function sendMail(env, payload) {
 
 function answersHtml(d) {
   return FIELDS.map((f) => `<tr><th align="left" valign="top" style="padding:6px 12px 6px 0;color:#4a4a52;font-weight:600;white-space:nowrap">${escHtml(f.label)}</th><td style="padding:6px 0;white-space:pre-wrap">${escHtml(d[f.col] || '(blank)')}</td></tr>`).join('');
-}
-
-/** Copy of the application for the applicant. No spreadsheet link. */
-async function applicantCopy(env, id, submittedAt, d) {
-  if (!env.MAILER) throw new Error('MAILER missing');
-  const when = centralTime(submittedAt);
-  const contact = env.CONTACT_EMAIL || 'coordinator@alabamauspsa.org';
-  const subject = `Your ${SLOT_YEAR} Nationals slot application (Alabama Section)`;
-  const text = `Thanks for applying for a ${SLOT_YEAR} USPSA Nationals slot through the Alabama Section. This is a copy of the application we received on ${when}.
-
-${FIELDS.map((f) => `${f.label}:\n${d[f.col] || '(blank)'}`).join('\n\n')}
-
-Section Champions are offered slots first; any left over are awarded at large by majority vote of the Member Club Presidents (Bylaws Art. 11.A).
-To change anything, email the Section Coordinator at ${contact}.`;
-  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#141416;max-width:640px">
-<p style="margin:0 0 4px;color:#9b1c1c;font-weight:700;text-transform:uppercase;letter-spacing:.05em">USPSA Alabama Section</p>
-<h2 style="margin:0 0 4px;font-size:20px">Your ${SLOT_YEAR} Nationals slot application</h2>
-<p style="margin:0 0 16px;color:#6f6f7a">Received ${escHtml(when)}. This is your copy.</p>
-<table cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%">${answersHtml(d)}</table>
-<p style="margin:24px 0 8px">Section Champions are offered slots first; any left over are awarded at large by majority vote of the Member Club Presidents (Bylaws Art. 11.A).</p>
-<p style="margin:0;color:#6f6f7a;font-size:12px">To change anything, email the Section Coordinator at <a href="mailto:${escHtml(contact)}">${escHtml(contact)}</a>.</p>
-</div>`;
-  await sendMail(env, { kind: 'applicant', to: d.email, replyTo: contact, subject, text, html });
 }
 
 async function notify(env, origin, id, submittedAt, d) {

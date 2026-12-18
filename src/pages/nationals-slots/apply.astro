@@ -133,7 +133,7 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
     <div id="slot-done" class="app-done" hidden>
       <h2>Application received</h2>
       <p>Thanks. The Section Coordinator has your application. Watch your email in case there are questions. If you need to change anything, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-      <p id="slot-copy-note"></p>
+      <p>We don't email a copy, so print or save this page for your records. Your answers are below.</p>
       <p class="no-print"><button type="button" class="btn" id="slot-print">Print or save your copy</button> <a href="/nationals-slots/">Back to Nationals slots</a></p>
       <dl id="slot-copy" class="app-copy"></dl>
     </div>
@@ -229,10 +229,6 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
           const dd = document.createElement('dd'); dd.textContent = String(data.get(f.col) || '').trim() || '(blank)';
           return [dt, dd];
         }));
-        const email = String(data.get('email') || '').trim();
-        document.getElementById('slot-copy-note')!.textContent = out.copySent
-          ? `We emailed a copy of your application to ${email}. Your answers are also below.`
-          : 'We could not email you a copy, so your answers are below. Print or save this page for your records.';
         form.hidden = true;
         const done = document.getElementById('slot-done')!;
         done.hidden = false;
