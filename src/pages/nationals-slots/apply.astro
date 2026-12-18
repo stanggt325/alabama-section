@@ -1,6 +1,7 @@
 ---
 import PageHead from '../../components/PageHead.astro';
 import Base from '../../layouts/Base.astro';
+import InfoTip from '../../components/InfoTip.astro';
 import { SITE } from '../../data/site';
 import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../lib/slot-application.js';
 ---
@@ -42,25 +43,25 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
       <fieldset>
         <legend>Eligibility</legend>
         <div class="yn" role="radiogroup" aria-labelledby="res-q">
-          <span id="res-q">Are you a resident of the State of Alabama?</span>
+          <span id="res-q">Are you a resident of the State of Alabama? <InfoTip text="Bylaws Art. 3.B: you are an Alabama Section member if you are a USPSA member in good standing and a resident of the State of Alabama. Only Section members can receive a Section Champion slot or an at-large slot (Art. 11.C)." /></span>
           <label class="inline"><input type="radio" name="al_resident" value="Yes" required /> Yes</label>
           <label class="inline"><input type="radio" name="al_resident" value="No" /> No</label>
         </div>
-        <label>If no, please list the Alabama Section matches you attend regularly. A non-resident may be awarded an unclaimed slot at the Section Coordinator's discretion (Art. 11.C).
-          <textarea name="section_matches" rows="3" maxlength="2000"></textarea>
+        <label for="f-section_matches">If no, please list the Alabama Section matches you attend regularly. <InfoTip text="Bylaws Art. 11.C: at the Section Coordinator's discretion, a slot nobody claims may go to someone who is not a Section member, if they regularly attend Section matches, complete this application, and win a majority vote of the Club Presidents." />
+          <textarea id="f-section_matches" name="section_matches" rows="3" maxlength="2000"></textarea>
         </label>
         <div class="yn" role="radiogroup" aria-labelledby="gs-q">
-          <span id="gs-q">Are you a USPSA member in good standing?</span>
+          <span id="gs-q">Are you a USPSA member in good standing? <InfoTip text="Bylaws Art. 3.B: being a USPSA member in good standing is one of the two requirements for Alabama Section membership. The other is living in Alabama." /></span>
           <label class="inline"><input type="radio" name="uspsa_good_standing" value="Yes" required /> Yes</label>
           <label class="inline"><input type="radio" name="uspsa_good_standing" value="No" /> No</label>
         </div>
         <div class="yn" role="radiogroup" aria-labelledby="as-q">
-          <span id="as-q">Are you applying as a Section Champion or for an at-large slot?</span>
+          <span id="as-q">Are you applying as a Section Champion or for an at-large slot? <InfoTip text="Bylaws Art. 11.A: slots go first to the Section Champion of each recognized division, decided at the State Championship. Slots left after that are at-large: the Member Club Presidents award them by majority vote, based on these applications. Art. 11.B: if there are not enough slots for every champion, champions apply too. Choose Section Champion only if you hold a Section Champion title." /></span>
           <label class="inline"><input type="radio" name="applying_as" value="Section Champion" required /> Section Champion</label>
           <label class="inline"><input type="radio" name="applying_as" value="At-large" /> At-large</label>
         </div>
-        <label>If Section Champion, please list the division and year of your Section Champion title.
-          <input name="champion_title" type="text" maxlength="200" />
+        <label for="f-champion_title">If Section Champion, please list the division and year of your Section Champion title. <InfoTip text="Bylaws Art. 10.4: Section Champion titles go to the top divisional winners at the Alabama State/Section Championship who are Alabama residents." />
+          <input id="f-champion_title" name="champion_title" type="text" maxlength="200" />
         </label>
       </fieldset>
 
@@ -81,7 +82,7 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
       <fieldset>
         <legend>World Shoot</legend>
         <div class="yn" role="radiogroup" aria-labelledby="ws-q">
-          <span id="ws-q">Do you intend to qualify for and attend World Shoot, or another international match that requires Nationals participation?</span>
+          <span id="ws-q">Do you intend to qualify for and attend World Shoot, or another international match that requires Nationals participation? <InfoTip text="Bylaws Art. 11.A: the application asks whether you want to compete at World Shoot or another international match where Nationals participation is a requirement." /></span>
           <label class="inline"><input type="radio" name="world_shoot" value="Yes" required /> Yes</label>
           <label class="inline"><input type="radio" name="world_shoot" value="No" /> No</label>
         </div>
@@ -104,8 +105,8 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
 
       <fieldset>
         <legend>Volunteering</legend>
-        <label class="short">About how many hours did you volunteer with USPSA in the previous calendar year?
-          <input name="volunteer_hours" type="text" inputmode="decimal" maxlength="6" placeholder="40" required />
+        <label for="f-volunteer_hours" class="short">About how many hours did you volunteer with USPSA in the previous calendar year? <InfoTip text="Bylaws Art. 11.A: the application asks for volunteer hours spent during the competition year to further the sport of practical shooting at local and major matches. A rough total is fine." />
+          <input id="f-volunteer_hours" name="volunteer_hours" type="text" inputmode="decimal" maxlength="6" placeholder="40" required />
         </label>
         <label>Please list all volunteer activities you have performed with respect to USPSA in the previous calendar year. Please include Match Director contact information, if applicable.
           <textarea name="volunteering" rows="6" maxlength="6000" required></textarea>
@@ -139,6 +140,23 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
 
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
+  // Info tips: one open at a time; click outside or Escape closes.
+  const tips = document.querySelectorAll<HTMLButtonElement>('.infotip-btn');
+  const closeAll = (except?: HTMLButtonElement) => tips.forEach((b) => {
+    if (b === except) return;
+    b.setAttribute('aria-expanded', 'false');
+    (document.getElementById(b.getAttribute('aria-controls')!) as HTMLElement).hidden = true;
+  });
+  tips.forEach((b) => b.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    closeAll(b);
+    b.setAttribute('aria-expanded', String(open));
+    (document.getElementById(b.getAttribute('aria-controls')!) as HTMLElement).hidden = !open;
+  }));
+  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.infotip')) closeAll(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+
   const form = document.getElementById('slot-form') as HTMLFormElement;
   const status = form.querySelector('.form-status') as HTMLElement;
   const button = form.querySelector('button[type=submit]') as HTMLButtonElement;

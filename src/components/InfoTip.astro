@@ -1,0 +1,12 @@
+---
+// Small "i" button that shows an explanation. Tap or click toggles it; Escape closes it.
+// Text is plain (no HTML). Used on the Nationals slot application for questions the
+// bylaws require, so each one can say what it means and which article it comes from.
+interface Props { text: string; label?: string }
+const { text, label = 'What this means' } = Astro.props;
+const id = 'tip-' + Math.random().toString(36).slice(2, 9);
+---
+<span class="infotip">
+  <button type="button" class="infotip-btn" aria-label={label} aria-expanded="false" aria-controls={id}>i</button>
+  <span class="infotip-text" id={id} role="note" hidden>{text}</span>
+</span>
