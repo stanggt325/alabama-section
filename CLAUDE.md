@@ -52,11 +52,18 @@ application, the form asks residency, good standing, champion vs at-large, and v
 hours, because Art. 3.B and 11 require them (Jeremy, Dec 18, 2026).
 
 Bindings are set on the Pages project, not in a config file, and differ per environment:
-previews (dev) use D1 `alabama-section-slots-dev` and email `NOTIFY_TO` = Jeremy;
+previews (dev) use D1 `alabama-section-slots-dev` and email `NOTIFY_TO` = Jeremy and Rodney
+(comma-separated; Rodney added Dec 18, 2026 so he can see the format);
 production uses `alabama-section-slots` and emails Rodney's verified Gmail directly
 (the domain only has Email Routing, so sends must go to verified destination addresses,
 not to coordinator@). When the coordinator changes: verify the new address, add it to the
 mailer's `allowed_destination_addresses`, and update production `NOTIFY_TO`.
+
+Each applicant also gets a copy of their answers (no spreadsheet link) through the mailer's
+unrestricted `APPLICANT_EMAIL` binding; the success page says whether it went and offers a
+printable copy. On the Workers Free plan Cloudflare only sends to verified addresses, so real
+applicants get no email copy unless the account moves to Workers Paid and alabamauspsa.org is
+onboarded as an Email Sending domain.
 
 ## House rules for this site
 

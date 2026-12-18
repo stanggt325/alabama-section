@@ -367,6 +367,13 @@ dl.kv dd { margin: 0; }
 .form-status.error { color: var(--crimson); font-weight: 600; }
 .app-done { max-width: 760px; margin: 1.5rem 0 4rem; padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: var(--radius); background: var(--white); }
 .app-done h2 { margin-top: 0; }
+.app-copy { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+.app-copy dt { font-weight: 600; margin-top: 0.75rem; }
+.app-copy dd { margin: 0.15rem 0 0; white-space: pre-wrap; }
+@media print {
+  .site-header, header, footer, .no-print, .page-head { display: none !important; }
+  .app-done { border: 0; padding: 0; margin: 0; }
+}
 .app-form label.short input { max-width: 10rem; }
 .infotip { position: relative; display: inline-block; vertical-align: middle; margin-left: 0.3rem; }
 .infotip-btn {
