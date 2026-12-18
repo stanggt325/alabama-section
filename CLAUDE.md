@@ -39,6 +39,23 @@ links. Deploys from `main` via Cloudflare Pages (`npm run build` → `dist`).
 `@astrojs/cloudflare`, which does not build against Astro 7. Pages ignores it. Do not
 delete it.
 
+### Nationals slot application (the site's only server code)
+
+`/nationals-slots/apply/` posts to Pages Functions in `functions/api/slots/`:
+`apply.js` checks Turnstile and a honeypot, rate-limits by hashed IP, writes to D1, then
+emails the notification through the `alabama-section-mailer` Worker (source in
+`workers/mailer/`, deployed by hand; Pages Functions can't hold a `send_email` binding).
+`export.js` serves every application as `.xlsx`, only behind an HMAC-signed link that
+expires after 30 days (`functions/_lib/sign.js`). Fields live in
+`src/lib/slot-application.js`; table in `db/schema.sql`.
+
+Bindings are set on the Pages project, not in a config file, and differ per environment:
+previews (dev) use D1 `alabama-section-slots-dev` and email `NOTIFY_TO` = Jeremy;
+production uses `alabama-section-slots` and emails Rodney's verified Gmail directly
+(the domain only has Email Routing, so sends must go to verified destination addresses,
+not to coordinator@). When the coordinator changes: verify the new address, add it to the
+mailer's `allowed_destination_addresses`, and update production `NOTIFY_TO`.
+
 ## House rules for this site
 
 - **Alabama Section content only.** Notices and the Calendar carry Section business:

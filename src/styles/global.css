@@ -341,3 +341,29 @@ dl.kv dd { margin: 0; }
   *, *::before, *::after { transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---- Application form (Nationals slots) ---- */
+.app-form { max-width: 760px; margin: 1.5rem 0 3rem; }
+.app-form fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); padding: 1.1rem 1.25rem 1.25rem; margin: 0 0 1.1rem; }
+.app-form legend { font-family: var(--font-head); text-transform: uppercase; letter-spacing: 0.06em; font-size: 1.05rem; padding: 0 0.4rem; color: var(--crimson); }
+.app-form label { display: block; font-size: 0.95rem; color: var(--ink-2); margin-top: 0.6rem; }
+.app-form label.inline { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0 1.2rem 0 0; }
+.app-form input[type=text], .app-form input[type=email], .app-form input[type=tel], .app-form select, .app-form textarea {
+  display: block; width: 100%; margin-top: 0.35rem; padding: 0.6rem 0.7rem; font: inherit; color: var(--ink);
+  border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--paper);
+}
+.app-form textarea { resize: vertical; min-height: 6rem; }
+.app-form input:focus, .app-form select:focus, .app-form textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold-dk); }
+.app-form [aria-invalid="true"] { border-color: var(--crimson); background: #fff6f6; }
+.app-form .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.app-form .grid-2 label { margin-top: 0.6rem; }
+@media (max-width: 640px) { .app-form .grid-2 { grid-template-columns: 1fr; } }
+.app-form .yn { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; margin-top: 0.3rem; }
+.app-form .yn > span:first-child { flex-basis: 100%; color: var(--ink-2); }
+.app-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.app-form .cf-turnstile { margin: 1.2rem 0 0.4rem; }
+.field-error { display: block; color: var(--crimson); font-size: 0.85rem; margin-top: 0.25rem; flex-basis: 100%; }
+.form-status { min-height: 1.4rem; margin: 0.5rem 0 0.8rem; color: var(--ink-3); }
+.form-status.error { color: var(--crimson); font-weight: 600; }
+.app-done { max-width: 760px; margin: 1.5rem 0 4rem; padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: var(--radius); background: var(--white); }
+.app-done h2 { margin-top: 0; }

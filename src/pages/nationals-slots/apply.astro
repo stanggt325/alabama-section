@@ -1,0 +1,183 @@
+---
+import PageHead from '../../components/PageHead.astro';
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site';
+import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../lib/slot-application.js';
+---
+<Base title={`${SLOT_YEAR} Nationals slot application`} description="Apply to the Alabama Section for an at-large USPSA Nationals slot.">
+  <PageHead
+    title="Nationals slot application"
+    back={{ href: '/nationals-slots/', label: 'Nationals slots' }}
+    lede={`Apply to the Alabama Section for a ${SLOT_YEAR} USPSA Nationals slot. This is the application in the Section bylaws (Art. 11.A), online.`}
+  />
+  <div class="container">
+    <div class="prose">
+      <p>Section Champions are offered their slots first. Any slots left over are awarded at large by majority vote of the Member Club Presidents, based on these applications (Art. 11.A). If there are not enough slots for every Section Champion, champions apply here too (Art. 11.B). Applicants must be Alabama Section members (Art. 3.B, 11.C).</p>
+      <p>Your application goes to the Section Coordinator and is shared with the Member Club Presidents who vote. It is not published. Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+
+    <form id="slot-form" class="app-form" method="post" action="/api/slots/apply" novalidate>
+      <fieldset>
+        <legend>About you</legend>
+        <div class="grid-2">
+          <label>Name <input name="name" type="text" autocomplete="name" maxlength="120" required /></label>
+          <label>USPSA number <input name="uspsa_number" type="text" maxlength="20" autocapitalize="characters" placeholder="A123456" required /></label>
+          <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+          <label>Phone <input name="phone" type="tel" autocomplete="tel" maxlength="40" required /></label>
+          <label>Division
+            <select name="division" required>
+              <option value="">Choose a division</option>
+              {DIVISIONS.map((d) => <option value={d}>{d}</option>)}
+            </select>
+          </label>
+          <label>Classification
+            <select name="classification" required>
+              <option value="">Choose a class</option>
+              {CLASSIFICATIONS.map((c) => <option value={c}>{c}</option>)}
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Local Match Performance</legend>
+        <label>Please list all local matches from the previous calendar year along with overall and division placement.
+          <textarea name="local_matches" rows="6" maxlength="6000" required></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Major Match Performance</legend>
+        <label>Please list all major matches from the previous calendar year along with division and classification placement.
+          <textarea name="major_matches" rows="6" maxlength="6000" required></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>World Shoot</legend>
+        <div class="yn" role="radiogroup" aria-labelledby="ws-q">
+          <span id="ws-q">Do you intend to qualify for and attend World Shoot?</span>
+          <label class="inline"><input type="radio" name="world_shoot" value="Yes" required /> Yes</label>
+          <label class="inline"><input type="radio" name="world_shoot" value="No" /> No</label>
+        </div>
+        <label data-if="world_shoot">If yes, please list qualifying events along with your qualifying score for this World Shoot cycle.
+          <textarea name="world_shoot_events" rows="4" maxlength="4000"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Prior at-large slots</legend>
+        <div class="yn" role="radiogroup" aria-labelledby="ps-q">
+          <span id="ps-q">Have you previously received an at-large Nationals slot from the Section?</span>
+          <label class="inline"><input type="radio" name="prior_slot" value="Yes" required /> Yes</label>
+          <label class="inline"><input type="radio" name="prior_slot" value="No" /> No</label>
+        </div>
+        <label data-if="prior_slot">If yes, please list the most recent slot received.
+          <input name="prior_slot_detail" type="text" maxlength="1000" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Volunteering</legend>
+        <label>Please list all volunteer activities you have performed with respect to USPSA in the previous calendar year. Please include Match Director contact information, if applicable.
+          <textarea name="volunteering" rows="6" maxlength="6000" required></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Additional Information</legend>
+        <label>In the space provided, please list some of your accomplishments during your time in USPSA as well as why you should be selected for this Nationals slot.
+          <textarea name="additional_info" rows="6" maxlength="6000" required></textarea>
+        </label>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true">
+        <label>Leave this blank <input name="hpt_leave_blank" type="text" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-theme="light"></div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn btn-primary">Submit application</button>
+      <noscript><p class="form-status error">This form needs JavaScript turned on. You can also email your application to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p></noscript>
+    </form>
+
+    <div id="slot-done" class="app-done" hidden>
+      <h2>Application received</h2>
+      <p>Thanks. The Section Coordinator has your application. Watch your email in case there are questions. If you need to change anything, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <p><a href="/nationals-slots/">Back to Nationals slots</a></p>
+    </div>
+  </div>
+</Base>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  const form = document.getElementById('slot-form') as HTMLFormElement;
+  const status = form.querySelector('.form-status') as HTMLElement;
+  const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
+
+  // "If yes" boxes become required only when the answer is Yes.
+  const toggles: Record<string, string> = { world_shoot: 'world_shoot_events', prior_slot: 'prior_slot_detail' };
+  for (const [radio, detail] of Object.entries(toggles)) {
+    const field = form.elements.namedItem(detail) as HTMLInputElement;
+    form.querySelectorAll<HTMLInputElement>(`input[name=${radio}]`).forEach((r) =>
+      r.addEventListener('change', () => { field.required = r.value === 'Yes' && r.checked; }),
+    );
+  }
+
+  function clearErrors() {
+    form.querySelectorAll('.field-error').forEach((e) => e.remove());
+    form.querySelectorAll('[aria-invalid]').forEach((e) => e.removeAttribute('aria-invalid'));
+  }
+  function showError(name: string, msg: string) {
+    const el = form.elements.namedItem(name);
+    const input = (el instanceof RadioNodeList ? el[0] : el) as HTMLElement | null;
+    if (!input) return;
+    input.setAttribute('aria-invalid', 'true');
+    const holder = input.closest('.yn') || input.closest('label') || input;
+    const p = document.createElement('span');
+    p.className = 'field-error';
+    p.textContent = msg;
+    holder.appendChild(p);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+    status.className = 'form-status';
+    if (!form.checkValidity()) {
+      const seen = new Set<string>();
+      form.querySelectorAll<HTMLInputElement>('input:invalid, select:invalid, textarea:invalid').forEach((el) => {
+        if (!el.name || seen.has(el.name)) return;
+        seen.add(el.name);
+        showError(el.name, el.validity.valueMissing ? 'Required.' : el.validationMessage);
+      });
+      status.textContent = 'Please fill in the highlighted fields.';
+      status.classList.add('error');
+      (form.querySelector('[aria-invalid]') as HTMLElement | null)?.focus();
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const out = await res.json().catch(() => ({ ok: false, message: 'Something went wrong. Please try again.' }));
+      if (out.ok) {
+        form.hidden = true;
+        const done = document.getElementById('slot-done')!;
+        done.hidden = false;
+        done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (out.errors) for (const [k, v] of Object.entries(out.errors)) showError(k, String(v));
+      status.textContent = out.message || 'Something went wrong. Please try again.';
+      status.classList.add('error');
+    } catch {
+      status.textContent = 'Could not reach the server. Check your connection and try again.';
+      status.classList.add('error');
+    } finally {
+      button.disabled = false;
+      // A Turnstile token works once; get a fresh one for the next try.
+      (window as any).turnstile?.reset();
+    }
+  });
+</script>
