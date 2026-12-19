@@ -8,6 +8,28 @@
 /** Nationals year the current applications are for. Bump each cycle. */
 export const SLOT_YEAR = 2027;
 
+/**
+ * This cycle's match and application window, from the Section's notice sent through
+ * PractiScore on Dec 18, 2026 (Rodney Hawkins, Section Coordinator). Times are Central.
+ * The server refuses applications outside the window on production; previews ignore it
+ * (IGNORE_WINDOW=1) so the form can be tested any time.
+ */
+export const SLOT_MATCH = { name: 'Lo Cap Nationals', place: 'Mesa, AZ', dates: 'April 16-18, 2027', slots: 5 };
+export const SLOT_WINDOW = {
+  opens: '2026-12-21T00:00:00-06:00',
+  closes: '2027-01-08T23:59:59-06:00',
+  opensText: 'Monday, December 21, 2026',
+  closesText: 'Friday, January 8, 2027',
+  notifyBy: 'January 15, 2027',
+  preRegUntil: 'January 30, 2027',
+};
+/** 'before' | 'open' | 'closed' for a given time (ms since epoch). */
+export function windowState(now = Date.now()) {
+  if (now < Date.parse(SLOT_WINDOW.opens)) return 'before';
+  if (now > Date.parse(SLOT_WINDOW.closes)) return 'closed';
+  return 'open';
+}
+
 /** Turnstile site key (public by design). Widget "Alabama Section Nationals slot application". */
 export const TURNSTILE_SITEKEY = '0x4AAAAAAG2PAEmibh4SFh3J';
 
@@ -38,6 +60,8 @@ export const FIELDS = [
   { col: 'al_resident',        label: 'Alabama resident',     max: 3,    width: 10, options: YES_NO },
   // Art. 11.C: a nonmember may get an unclaimed slot if a regular at Section matches.
   { col: 'section_matches',    label: 'Section matches attended regularly (non-residents)', max: 2000, width: 36, requiredIf: ['al_resident', 'No'] },
+  // Section notice, Dec 18, 2026: nonresidents need their Match Director's endorsement.
+  { col: 'md_endorsement',     label: "Endorsing Match Director, club and email (non-residents)", max: 300, width: 32, requiredIf: ['al_resident', 'No'] },
   { col: 'uspsa_good_standing', label: 'USPSA member in good standing', max: 3, width: 12, options: YES_NO },
   // Art. 11.A-B: champions first; champions apply only when slots run short.
   { col: 'applying_as',        label: 'Applying as',          max: 20,   width: 16, options: APPLYING_AS },

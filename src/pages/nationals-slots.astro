@@ -2,6 +2,7 @@
 import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
+import { SLOT_MATCH, SLOT_WINDOW } from '../lib/slot-application.js';
 ---
 <Base title="Nationals slots" description="How the Alabama Section earns USPSA National Championship slots and how they are distributed.">
   <PageHead title="Nationals slots" lede="Every year USPSA awards each Section a number of invitations (&quot;slots&quot;) to the USPSA National Championships. The Section decides who gets them. Here is how that works in Alabama." />
@@ -28,7 +29,8 @@ import { SITE } from '../data/site';
       <p>Division and classification; local and major match placements from the previous calendar year; plans to qualify for World Shoot; any at-large slot received in prior years; and USPSA volunteer work from the previous calendar year (Art. 11.A). The bylaws require an example of the application to be posted for member review: <a href="/governance/bylaws/text/#alabama-section-nationals-slot-application">read the application</a>.</p>
 
       <h2>How to apply</h2>
-      <p>Applications go to the Section Coordinator (Art. 11.A). Apply online with the <a href="/nationals-slots/apply/">Nationals slot application</a>; it asks the questions in the bylaws' sample application, plus the eligibility and volunteer-hours questions Articles 3.B and 11 call for, and sends it straight to the Section Coordinator. The 2027 application window and deadline will be posted under <a href="/notices/">Notices</a>. <span class="soon">Coming soon</span></p>
+      <p>Applications go to the Section Coordinator (Art. 11.A). Apply online with the <a href="/nationals-slots/apply/">Nationals slot application</a>; it asks the questions in the bylaws' sample application, plus the eligibility and volunteer-hours questions Articles 3.B and 11 call for, and sends it straight to the Section Coordinator. </p>
+      <p><strong>2027 cycle:</strong> the Section has {SLOT_MATCH.slots} slots to {SLOT_MATCH.name} in {SLOT_MATCH.place}, {SLOT_MATCH.dates}. Applications open {SLOT_WINDOW.opensText} and close {SLOT_WINDOW.closesText}. Awardees will be notified by {SLOT_WINDOW.notifyBy}, and pre-registration codes are good until {SLOT_WINDOW.preRegUntil}. Nonresidents who shoot Alabama club matches regularly need their Match Director's endorsement, so email your Match Director to say you are applying. (Section notice from the Section Coordinator, Dec 18, 2026.)</p>
       <p><a class="btn btn-primary" href="/nationals-slots/apply/">Apply for a Nationals slot</a></p>
 
       <h2>2027 allocation</h2>

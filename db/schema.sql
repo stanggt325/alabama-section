@@ -32,3 +32,6 @@ ALTER TABLE slot_applications ADD COLUMN uspsa_good_standing TEXT NOT NULL DEFAU
 ALTER TABLE slot_applications ADD COLUMN applying_as         TEXT NOT NULL DEFAULT '';
 ALTER TABLE slot_applications ADD COLUMN champion_title      TEXT NOT NULL DEFAULT '';
 ALTER TABLE slot_applications ADD COLUMN volunteer_hours     TEXT NOT NULL DEFAULT '';
+
+-- Dec 19, 2026: Section notice (Dec 18) requires a Match Director endorsement for nonresidents.
+ALTER TABLE slot_applications ADD COLUMN md_endorsement TEXT NOT NULL DEFAULT '';

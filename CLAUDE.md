@@ -59,6 +59,11 @@ production uses `alabama-section-slots` and emails Rodney's verified Gmail direc
 not to coordinator@). When the coordinator changes: verify the new address, add it to the
 mailer's `allowed_destination_addresses`, and update production `NOTIFY_TO`.
 
+The 2027 cycle (Lo Cap Nationals, 5 slots, window Dec 21, 2026 to Jan 8, 2027, nonresidents
+need a Match Director endorsement) comes from Rodney's Dec 18, 2026 PractiScore notice and lives
+in `SLOT_MATCH`/`SLOT_WINDOW` in `src/lib/slot-application.js`; update both each cycle. Production
+refuses applications outside the window; previews set `IGNORE_WINDOW=1` so dev stays testable.
+
 Applicants get no email copy: on the Workers Free plan Cloudflare only sends to verified
 addresses, and Jeremy chose a printable copy on the confirmation page over Workers Paid
 (Dec 18, 2026).

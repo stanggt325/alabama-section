@@ -3,18 +3,24 @@ import PageHead from '../../components/PageHead.astro';
 import Base from '../../layouts/Base.astro';
 import InfoTip from '../../components/InfoTip.astro';
 import { SITE } from '../../data/site';
-import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../lib/slot-application.js';
+import { CLASSIFICATIONS, DIVISIONS, SLOT_MATCH, SLOT_WINDOW, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../lib/slot-application.js';
 ---
 <Base title={`${SLOT_YEAR} Nationals slot application`} description="Apply to the Alabama Section for an at-large USPSA Nationals slot.">
   <PageHead
     title="Nationals slot application"
     back={{ href: '/nationals-slots/', label: 'Nationals slots' }}
-    lede={`Apply to the Alabama Section for a ${SLOT_YEAR} USPSA Nationals slot. This is the application in the Section bylaws (Art. 11.A), online.`}
+    lede={`Apply to the Alabama Section for one of its ${SLOT_MATCH.slots} slots to ${SLOT_YEAR} USPSA ${SLOT_MATCH.name} (${SLOT_MATCH.place}, ${SLOT_MATCH.dates}). This is the application in the Section bylaws (Art. 11.A), online.`}
   />
   <div class="container">
     <div class="prose">
       <p>Section Champions are offered their slots first. Any slots left over are awarded at large by majority vote of the Member Club Presidents, based on these applications (Art. 11.A). If there are not enough slots for every Section Champion, champions apply here too (Art. 11.B). Applicants must be Alabama Section members (Art. 3.B, 11.C).</p>
+      <p><strong>Applications are open {SLOT_WINDOW.opensText} through {SLOT_WINDOW.closesText}.</strong> Awardees will be notified by {SLOT_WINDOW.notifyBy}, and pre-registration codes are good until {SLOT_WINDOW.preRegUntil}. Nonresidents who shoot Alabama club matches regularly need their Match Director's endorsement: email your Match Director to say you are applying.</p>
       <p>Your application goes to the Section Coordinator and is shared with the Member Club Presidents who vote. It is not published. Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+
+ <div id="slot-window" class="app-done" hidden>
+      <h2 id="slot-window-title"></h2>
+      <p id="slot-window-text"></p>
     </div>
 
     <form id="slot-form" class="app-form" method="post" action="/api/slots/apply" novalidate>
@@ -49,6 +55,9 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
         </div>
         <label for="f-section_matches">If no, please list the Alabama Section matches you attend regularly. <InfoTip text="Bylaws Art. 11.C: at the Section Coordinator's discretion, a slot nobody claims may go to someone who is not a Section member, if they regularly attend Section matches, complete this application, and win a majority vote of the Club Presidents." />
           <textarea id="f-section_matches" name="section_matches" rows="3" maxlength="2000"></textarea>
+        </label>
+        <label for="f-md_endorsement">If no, which Match Director will endorse you? Give their name, club, and email. <InfoTip text="The Section's Dec 18, 2026 slot notice: if you are not an Alabama resident but shoot Alabama club matches regularly, your Match Director's endorsement is required for you to be considered. Email your Match Director to let them know you are applying." />
+          <input id="f-md_endorsement" name="md_endorsement" type="text" maxlength="300" />
         </label>
         <div class="yn" role="radiogroup" aria-labelledby="gs-q">
           <span id="gs-q">Are you a USPSA member in good standing? <InfoTip text="Bylaws Art. 3.B: being a USPSA member in good standing is one of the two requirements for Alabama Section membership. The other is living in Alabama." /></span>
@@ -142,7 +151,7 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
 
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
-  import { FIELDS } from '../../lib/slot-application.js';
+  import { FIELDS, SLOT_WINDOW } from '../../lib/slot-application.js';
   // Info tips: one open at a time; click outside or Escape closes.
   const tips = document.querySelectorAll<HTMLButtonElement>('.infotip-btn');
   const closeAll = (except?: HTMLButtonElement) => tips.forEach((b) => {
@@ -164,11 +173,28 @@ import { CLASSIFICATIONS, DIVISIONS, SLOT_YEAR, TURNSTILE_SITEKEY } from '../../
   const status = form.querySelector('.form-status') as HTMLElement;
   const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
 
+  // Application window. Only the live site enforces it; dev and branch previews stay open for testing.
+  {
+    const live = location.hostname === 'alabamauspsa.org' || location.hostname === 'www.alabamauspsa.org';
+    const now = Date.now();
+    const state = now < Date.parse(SLOT_WINDOW.opens) ? 'before' : now > Date.parse(SLOT_WINDOW.closes) ? 'closed' : 'open';
+    if (live && state !== 'open') {
+      form.hidden = true;
+      const box = document.getElementById('slot-window')!;
+      document.getElementById('slot-window-title')!.textContent = state === 'before' ? 'Applications are not open yet' : 'Applications are closed';
+      document.getElementById('slot-window-text')!.textContent = state === 'before'
+        ? `The application opens ${SLOT_WINDOW.opensText} and closes ${SLOT_WINDOW.closesText}. Please come back then.`
+        : `The application closed ${SLOT_WINDOW.closesText}. Awardees will be notified by ${SLOT_WINDOW.notifyBy}.`;
+      box.hidden = false;
+    }
+  }
+
   // Follow-up boxes ("If yes", "If no") become required only for the answer they follow.
   const toggles: [string, string, string][] = [
     ['world_shoot', 'Yes', 'world_shoot_events'],
     ['prior_slot', 'Yes', 'prior_slot_detail'],
     ['al_resident', 'No', 'section_matches'],
+    ['al_resident', 'No', 'md_endorsement'],
     ['applying_as', 'Section Champion', 'champion_title'],
   ];
   for (const [radio, when, detail] of toggles) {

@@ -9,8 +9,9 @@
 // The applicant gets no email (Cloudflare's free plan only sends to verified addresses);
 // the confirmation page shows their answers to print or save instead (Jeremy, Dec 18, 2026).
 //   TURNSTILE_SECRET   Cloudflare Turnstile secret (spam check)
+//   IGNORE_WINDOW      "1" on previews so the form can be tested outside the application window
 //   EXPORT_SIGNING_KEY signs the spreadsheet link; also salts the IP hash
-import { FIELDS, SLOT_YEAR, validateApplication } from '../../../src/lib/slot-application.js';
+import { FIELDS, SLOT_MATCH, SLOT_WINDOW, SLOT_YEAR, validateApplication, windowState } from '../../../src/lib/slot-application.js';
 import { exportLink, ipHash } from '../../_lib/sign.js';
 import { centralTime, escHtml } from '../../_lib/format.js';
 
@@ -34,6 +35,14 @@ async function turnstileOk(token, ip, secret) {
 export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.DB || !env.TURNSTILE_SECRET || !env.EXPORT_SIGNING_KEY) {
     return json(503, { ok: false, message: 'Online applications are not set up yet. Please email the Section Coordinator.' });
+  }
+  if (env.IGNORE_WINDOW !== '1') {
+    const state = windowState();
+    if (state !== 'open') {
+      return json(403, { ok: false, message: state === 'before'
+        ? `Applications open ${SLOT_WINDOW.opensText}.`
+        : `Applications closed ${SLOT_WINDOW.closesText}.` });
+    }
   }
   let form;
   try { form = await request.formData(); } catch { return json(400, { ok: false, message: 'Could not read the form.' }); }
@@ -97,7 +106,7 @@ async function notify(env, origin, id, submittedAt, d) {
   const when = centralTime(submittedAt);
   const oneLine = (s) => s.replace(/\s+/g, ' ').trim();
 
-  const subject = oneLine(`${SLOT_YEAR} Nationals slot application: ${d.name} (${d.division}, ${d.classification})`).slice(0, 180);
+  const subject = oneLine(`${SLOT_YEAR} ${SLOT_MATCH.name} slot application: ${d.name} (${d.division}, ${d.classification})`).slice(0, 180);
   const textFields = FIELDS.map((f) => `${f.label}:\n${d[f.col] || '(blank)'}`).join('\n\n');
   const text = `New ${SLOT_YEAR} Nationals slot application #${id}, received ${when}.
 
