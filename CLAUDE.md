@@ -49,7 +49,8 @@ emails the notification through the `alabama-section-mailer` Worker (source in
 expires after 30 days (`functions/_lib/sign.js`). Fields live in
 `src/lib/slot-application.js`; table in `db/schema.sql`. Besides the bylaws' sample
 application, the form asks residency, good standing, champion vs at-large, and volunteer
-hours, because Art. 3.B and 11 require them (Jeremy, Dec 18, 2026).
+hours, because Art. 3.B and 11 require them (Jeremy, Dec 18, 2026). `DIVISIONS` is the current
+cycle's match only (2027 Lo Cap: Single Stack, Revolver, Limited 10, Production; Jeremy, Dec 20).
 
 Bindings are set on the Pages project, not in a config file, and differ per environment:
 previews (dev) use D1 `alabama-section-slots-dev` and email `NOTIFY_TO` = Jeremy and Rodney

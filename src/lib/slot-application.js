@@ -33,10 +33,8 @@ export function windowState(now = Date.now()) {
 /** Turnstile site key (public by design). Widget "Alabama Section Nationals slot application". */
 export const TURNSTILE_SITEKEY = '0x4AAAAAAG2PAEmibh4SFh3J';
 
-export const DIVISIONS = [
-  'Open', 'Carry Optics', 'Limited', 'Limited Optics',
-  'Production', 'PCC', 'Single Stack', 'Revolver',
-];
+/** Divisions at this cycle's match. 2027 Lo Cap Nationals: Jeremy, Dec 20, 2026. */
+export const DIVISIONS = ['Single Stack', 'Revolver', 'Limited 10', 'Production'];
 
 export const CLASSIFICATIONS = ['GM', 'M', 'A', 'B', 'C', 'D', 'U'];
 
