@@ -17,9 +17,9 @@ export const SLOT_YEAR = 2027;
 export const SLOT_MATCH = { name: 'Lo Cap Nationals', place: 'Mesa, AZ', dates: 'April 16-18, 2027', slots: 5 };
 export const SLOT_WINDOW = {
   opens: '2026-12-21T00:00:00-06:00',
-  closes: '2027-01-08T23:59:59-06:00',
+  closes: '2027-01-15T23:59:59-06:00', // Jan 8 in the notice; Jeremy moved it a week, Dec 21, 2026
   opensText: 'Monday, December 21, 2026',
-  closesText: 'Friday, January 8, 2027',
+  closesText: 'Friday, January 15, 2027',
   notifyBy: 'January 15, 2027',
   preRegUntil: 'January 30, 2027',
 };
