@@ -21,8 +21,8 @@ export const SLOT_WINDOW = {
   closes: '2027-01-15T23:59:59-06:00', // Jan 8 in the notice; Jeremy moved it a week, Dec 21, 2026
   opensText: 'Monday, December 21, 2026',
   closesText: 'Friday, January 15, 2027',
-  notifyBy: 'January 15, 2027',
-  preRegUntil: 'February 6, 2027', // Jan 30 in the notice; Jeremy moved it a week (holidays), Dec 21, 2026
+  notifyBy: 'January 22, 2027', // Jan 15 in the notice; Jeremy shifted the timeline a week, Dec 21, 2026
+  preRegUntil: 'February 6, 2027', // Jan 30 in the notice; Rodney moved it a week for the holidays (told Jeremy by text, Dec 21, 2026)
 };
 /** 'before' | 'open' | 'closed' for a given time (ms since epoch). */
 export function windowState(now = Date.now()) {
