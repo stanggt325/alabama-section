@@ -14,7 +14,8 @@ export const SLOT_YEAR = 2027;
  * The server refuses applications outside the window on production; previews ignore it
  * (IGNORE_WINDOW=1) so the form can be tested any time.
  */
-export const SLOT_MATCH = { name: 'Lo Cap Nationals', place: 'Mesa, AZ', dates: 'April 16-18, 2027', slots: 5 };
+// Spelled as on USPSA's own major-match list ("2027 USPSA Lo-Cap Nationals"), checked Dec 21, 2026.
+export const SLOT_MATCH = { name: 'Lo-Cap Nationals', place: 'Mesa, AZ', dates: 'April 16-18, 2027', slots: 5 };
 export const SLOT_WINDOW = {
   opens: '2026-12-21T00:00:00-06:00',
   closes: '2027-01-15T23:59:59-06:00', // Jan 8 in the notice; Jeremy moved it a week, Dec 21, 2026
@@ -33,7 +34,7 @@ export function windowState(now = Date.now()) {
 /** Turnstile site key (public by design). Widget "Alabama Section Nationals slot application". */
 export const TURNSTILE_SITEKEY = '0x4AAAAAAG2PAEmibh4SFh3J';
 
-/** Divisions at this cycle's match. 2027 Lo Cap Nationals: Jeremy, Dec 20, 2026. */
+/** Divisions at this cycle's match. 2027 Lo-Cap Nationals: Jeremy, Dec 20, 2026. */
 export const DIVISIONS = ['Single Stack', 'Revolver', 'Limited 10', 'Production'];
 
 export const CLASSIFICATIONS = ['GM', 'M', 'A', 'B', 'C', 'D', 'U'];

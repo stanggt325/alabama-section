@@ -50,7 +50,7 @@ expires after 30 days (`functions/_lib/sign.js`). Fields live in
 `src/lib/slot-application.js`; table in `db/schema.sql`. Besides the bylaws' sample
 application, the form asks residency, good standing, champion vs at-large, and volunteer
 hours, because Art. 3.B and 11 require them (Jeremy, Dec 18, 2026). `DIVISIONS` is the current
-cycle's match only (2027 Lo Cap: Single Stack, Revolver, Limited 10, Production; Jeremy, Dec 20).
+cycle's match only (2027 Lo-Cap: Single Stack, Revolver, Limited 10, Production; Jeremy, Dec 20).
 
 Bindings are set on the Pages project, not in a config file, and differ per environment:
 previews (dev) use D1 `alabama-section-slots-dev` and email `NOTIFY_TO` = Jeremy and Rodney
@@ -60,7 +60,7 @@ production uses `alabama-section-slots` and emails Rodney's verified Gmail direc
 not to coordinator@). When the coordinator changes: verify the new address, add it to the
 mailer's `allowed_destination_addresses`, and update production `NOTIFY_TO`.
 
-The 2027 cycle (Lo Cap Nationals, 5 slots, window Dec 21, 2026 to Jan 15, 2027 (close moved from Jan 8 by Jeremy, Dec 21), nonresidents
+The 2027 cycle (Lo-Cap Nationals, 5 slots, window Dec 21, 2026 to Jan 15, 2027 (close moved from Jan 8 by Jeremy, Dec 21), nonresidents
 need a Match Director endorsement) comes from Rodney's Dec 18, 2026 PractiScore notice and lives
 in `SLOT_MATCH`/`SLOT_WINDOW` in `src/lib/slot-application.js`; update both each cycle. Production
 refuses applications outside the window; previews set `IGNORE_WINDOW=1` so dev stays testable.
