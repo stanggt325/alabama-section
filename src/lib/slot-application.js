@@ -21,7 +21,7 @@ export const SLOT_WINDOW = {
   opensText: 'Monday, December 21, 2026',
   closesText: 'Friday, January 15, 2027',
   notifyBy: 'January 15, 2027',
-  preRegUntil: 'January 30, 2027',
+  preRegUntil: 'February 6, 2027', // Jan 30 in the notice; Jeremy moved it a week (holidays), Dec 21, 2026
 };
 /** 'before' | 'open' | 'closed' for a given time (ms since epoch). */
 export function windowState(now = Date.now()) {
